@@ -80,14 +80,28 @@ class MainWindow(tk.Tk):
         self.canvas3 = FigureCanvasTkAgg(self.fig3, self.frame_c3)
         self.canvas3.get_tk_widget().pack(fill=tk.BOTH, expand=True)
 
-        # Canvas 4: Caminos (Abajo Der) - Reservado
-        self.frame_c4 = ttk.LabelFrame(viz_panel, text="4. Caminos (Reservado)")
+        # Canvas 4: Análisis de Caminos (Abajo Der) - UI de Control
+        self.frame_c4 = ttk.LabelFrame(viz_panel, text="4. Análisis de Caminos")
         self.frame_c4.grid(row=1, column=1, sticky="nsew", padx=2, pady=2)
-        self.fig4 = plt.Figure(figsize=(3, 3), dpi=100)
-        self.ax4 = self.fig4.add_subplot(111)
-        self.ax4.axis('off')
-        self.canvas4 = FigureCanvasTkAgg(self.fig4, self.frame_c4)
-        self.canvas4.get_tk_widget().pack(fill=tk.BOTH, expand=True)
+        
+        # Contenedor interno para centrar elementos
+        self.c4_content = ttk.Frame(self.frame_c4)
+        self.c4_content.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        
+        # Botón Generar Nodos
+        self.btn_gen_nodes = ttk.Button(self.c4_content, text="Generar Nodos Aleatorios", command=self.controller.generate_random_nodes_for_paths)
+        self.btn_gen_nodes.pack(fill=tk.X, pady=5)
+        
+        # Área de Estadísticas
+        self.stats_frame = ttk.LabelFrame(self.c4_content, text="Estadísticas de la Muestra")
+        self.stats_frame.pack(fill=tk.BOTH, expand=True, pady=5)
+        
+        self.lbl_stats = ttk.Label(self.stats_frame, text="Haga clic en 'Generar Nodos' para comenzar.", justify=tk.LEFT, wraplength=200)
+        self.lbl_stats.pack(anchor=tk.NW, padx=5, pady=5)
+        
+        # Botón Abrir Ventana de Simulación
+        self.btn_open_sim = ttk.Button(self.c4_content, text="Abrir Simulación de Caminos", command=self.controller.open_path_simulation_window, state='disabled')
+        self.btn_open_sim.pack(fill=tk.X, pady=5)
 
     def log(self, message):
         self.log_area.config(state='normal')

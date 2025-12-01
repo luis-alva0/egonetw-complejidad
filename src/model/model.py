@@ -94,11 +94,6 @@ class Grafo:
         distancias = {start_node: 0}
         cola = [start_node]
         
-        # Implementación iterativa usando una lista como cola
-        # (para mayor eficiencia en Python puro se podría usar collections.deque, 
-        # pero usaremos lista estándar para cumplir 'Python puro' estricto si se prefiere,
-        # aunque deque es parte de la librería estándar).
-        # Usaremos índice para simular pop(0) O(1)
         idx = 0
         while idx < len(cola):
             u = cola[idx]
@@ -113,6 +108,47 @@ class Grafo:
                     cola.append(v)
         
         return distancias
+
+    def obtener_camino_mas_corto(self, start_node, end_node):
+        """
+        Encuentra el camino más corto entre start_node y end_node usando BFS.
+        Retorna una lista de nodos [start, ..., end] o None si no hay camino.
+        """
+        if start_node not in self.adj_list or end_node not in self.adj_list:
+            return None
+        
+        if start_node == end_node:
+            return [start_node]
+            
+        visitados = {start_node}
+        parent = {start_node: None}
+        cola = [start_node]
+        
+        idx = 0
+        encontrado = False
+        while idx < len(cola):
+            u = cola[idx]
+            idx += 1
+            
+            if u == end_node:
+                encontrado = True
+                break
+            
+            for v in self.adj_list[u]:
+                if v not in visitados:
+                    visitados.add(v)
+                    parent[v] = u
+                    cola.append(v)
+        
+        if encontrado:
+            camino = []
+            curr = end_node
+            while curr is not None:
+                camino.append(curr)
+                curr = parent[curr]
+            return camino[::-1] # Invertir para tener orden correcto
+        else:
+            return None
 
     def obtener_componentes_conexas(self):
         """
