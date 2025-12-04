@@ -62,9 +62,12 @@ class Grafo:
             self.adj_list[v] = []
             self.num_nodos += 1
 
-        # Agregar arista (evitar duplicados si es necesario, pero para eficiencia asumimos input limpio o manejamos en algoritmos)
-        # Para este dataset, asumimos que no hay duplicados o que no afectan gravemente.
-        # Sin embargo, para ser estrictos con "no dirigido", verificamos si ya existe.
+        """
+        Agregar arista (evitar duplicados si es necesario, pero para eficiencia asumimos 
+        input limpio o manejamos en algoritmos) Para este dataset, asumimos que no hay 
+        duplicados o que no afectan gravemente. Sin embargo, para ser estrictos con "no 
+        dirigido", verificamos si ya existe.
+        """
         if v not in self.adj_list[u]:
             self.adj_list[u].append(v)
             self.adj_list[v].append(u)
@@ -199,7 +202,7 @@ class Grafo:
     def floyd_warshall(self, nodos_subset=None):
         """
         Ejecuta Floyd-Warshall para encontrar caminos mínimos entre todos los pares.
-        OJO: O(V^3). Si nodos_subset es None, se ejecuta en TODO el grafo (LENTO para >500 nodos).
+        Si nodos_subset es None, se ejecuta en todo el grafo (LENTO para >500 nodos).
         Si se pasa una lista de nodos, se ejecuta solo sobre ese subgrafo inducido.
         
         Retorna: (distancias, next_node)
@@ -251,9 +254,11 @@ class Grafo:
             u = stack.pop()
             if u not in visitados:
                 visitados.add(u)
-                # Agregar vecinos a la pila
-                # (en orden inverso para visitar en orden de lista si fuera necesario, 
-                # pero para conjunto de visitados da igual)
+                """
+                Agregar vecinos a la pila
+                (en orden inverso para visitar en orden de lista si fuera necesario, 
+                pero para conjunto de visitados da igual)
+                """
                 for v in self.adj_list.get(u, []):
                     if v not in visitados:
                         stack.append(v)
